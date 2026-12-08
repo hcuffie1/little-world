@@ -2,7 +2,7 @@
 
 A mobile-first web experiment that lets parents explore an **illustrative approximation** of infant visual development through their camera or a photo.
 
-Built by Hollis Cuffie with AI-assisted implementation. The project combines an interest in parenting with transparent model assumptions and privacy-conscious browser engineering.
+As a new dad, I wanted to combine my interest in encouraging new parental perspectives with transparent model assumptions and privacy-conscious browser engineering.
 
 **This is not a clinically validated simulation or a vision test.** The age-dependent effects are designer-selected heuristics. See [the model documentation](dist/MODEL.md) for every formula, evidence source, and limitation.
 
