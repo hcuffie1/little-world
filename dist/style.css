@@ -1,0 +1,575 @@
+:root {
+  --ink: #253d36;
+  --muted: #6b776f;
+  --paper: #f5f2ea;
+  --line: #dedfd4;
+  --green: #254d40;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+header {
+  max-width: 1380px;
+  margin: auto;
+  padding: 28px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-size: 23px;
+  letter-spacing: -1px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+.logo {
+  font-size: 30px;
+  vertical-align: -2px;
+  margin-right: 7px;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid #cfd5cb;
+  border-radius: 30px;
+  background: transparent;
+  color: var(--ink);
+  padding: 12px 19px;
+  min-height: 44px;
+}
+button:hover {
+  background: #e6ebdf;
+}
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #ba6b48;
+  outline-offset: 4px;
+}
+.textButton {
+  border: 0;
+  padding-right: 0;
+  font-size: 13px;
+}
+main {
+  max-width: 1280px;
+  margin: auto;
+  padding: 38px 5% 24px;
+}
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 0 0 17px;
+}
+.intro {
+  text-align: center;
+  margin-bottom: 32px;
+}
+h1 {
+  font:
+    56px/0.98 "Instrument Serif",
+    Georgia,
+    serif;
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+h1 em {
+  font-weight: 400;
+  color: #75866b;
+}
+.intro > p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 18px 0 0;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(310px, 1fr);
+  gap: 32px;
+}
+.viewerBlock {
+  min-width: 0;
+}
+.viewTop {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+.viewTop i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #7e956a;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+#ageBadge {
+  background: #e5e8dc;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+#viewport {
+  position: relative;
+  height: 415px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #d5ccb6;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.imageLabels {
+  position: absolute;
+  inset: 17px 14px auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.imageLabels span {
+  font-size: 8px;
+  letter-spacing: 1px;
+  background: #f8f6e7db;
+  padding: 8px;
+  border-radius: 5px;
+}
+#divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 35%;
+  width: 2px;
+  background: #fff9;
+}
+#compare {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+#handle {
+  position: absolute;
+  top: 47%;
+  left: 35%;
+  transform: translateX(-50%);
+  background: #f8f6e7;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  box-shadow: 0 2px 15px #0002;
+}
+.sceneCaption {
+  position: absolute;
+  bottom: 18px;
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  font-size: 11px;
+  pointer-events: none;
+  text-shadow: 0 1px 5px #000;
+}
+.toolbar {
+  display: flex;
+  gap: 9px;
+  margin-top: 17px;
+  flex-wrap: wrap;
+}
+.primary {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.primary:hover {
+  background: #3d6253;
+}
+#status {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 12px;
+}
+.ageCard {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 23px;
+}
+.ageTitle h2 {
+  font-size: 38px;
+  margin: 0 0 12px;
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+.ageTitle h2 span + span {
+  font-size: 17px;
+  letter-spacing: 0;
+}
+.pill {
+  font-size: 10px;
+  background: #e5e8dc;
+  padding: 5px 9px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 14px;
+}
+#age {
+  width: 100%;
+  accent-color: var(--green);
+  height: 22px;
+}
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+}
+.presets {
+  display: flex;
+  gap: 5px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.presets button {
+  font-size: 10px;
+  padding: 7px 10px;
+  min-height: 34px;
+}
+.presets button.selected {
+  background: var(--green);
+  color: white;
+}
+.premature {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 11px;
+}
+.premature summary {
+  cursor: pointer;
+}
+.check {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin: 16px 0;
+}
+.gestation {
+  display: flex;
+  gap: 10px;
+}
+.gestation label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gestation input {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  width: 100%;
+  background: #fff9;
+  color: var(--ink);
+}
+#correctionNote {
+  line-height: 1.6;
+}
+.insight {
+  padding: 24px 3px 0;
+}
+.insight .eyebrow {
+  margin-bottom: 10px;
+  color: #7e876d;
+}
+h3 {
+  font:
+    28px/1.1 "Instrument Serif",
+    Georgia,
+    serif;
+  margin: 0 0 12px;
+}
+.insight > p:not(.eyebrow) {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.qualities {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0 16px;
+}
+.qualities span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.qualities b {
+  font-size: 12px;
+  font-weight: 500;
+}
+.try > span:first-child {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.footnote {
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+  margin: 35px 0 5px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+dialog {
+  max-width: 560px;
+  width: calc(100% - 32px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 27px;
+  background: var(--paper);
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: #132a24aa;
+}
+dialog p {
+  font-size: 13px;
+  line-height: 1.65;
+}
+dialog a {
+  display: block;
+  color: var(--green);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+#closeAbout {
+  float: right;
+  font-size: 11px;
+  margin-bottom: 15px;
+}
+dialog .eyebrow {
+  clear: both;
+}
+dialog h2 {
+  font:
+    35px "Instrument Serif",
+    Georgia,
+    serif;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 720px) {
+  header {
+    padding: 18px 6%;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  main {
+    padding: 26px 5%;
+  }
+  .intro {
+    margin-bottom: 25px;
+  }
+  h1 {
+    font-size: 43px;
+  }
+  .intro > p:last-child {
+    font-size: 12px;
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  #viewport {
+    height: 365px;
+  }
+  .ageCard {
+    padding: 20px;
+  }
+  .ageTitle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ageTitle h2 {
+    font-size: 35px;
+  }
+  .ageTitle h2 span + span {
+    font-size: 15px;
+  }
+  .ageTitle .pill {
+    margin-bottom: 12px;
+  }
+  .insight {
+    padding-top: 22px;
+  }
+  .toolbar button {
+    flex: 1;
+    font-size: 12px;
+    padding: 12px 10px;
+  }
+  .imageLabels span {
+    font-size: 7px;
+  }
+  .footnote {
+    line-height: 1.6;
+  }
+  .intro .eyebrow {
+    font-size: 9px;
+    margin-bottom: 13px;
+  }
+}
+
+/* Readable controls and a viewport-filling mode that also works on iPhone. */
+body {
+  font-size: 16px;
+}
+.eyebrow,
+.ticks,
+.footnote,
+.imageLabels span,
+.pill {
+  font-size: 12px;
+}
+.intro > p:last-child,
+.insight > p:not(.eyebrow),
+.premature,
+.textButton,
+#status {
+  font-size: 14px;
+}
+.presets button,
+.toolbar button,
+.qualities b,
+.viewTop {
+  font-size: 14px;
+}
+.qualities span,
+.try > span:first-child {
+  font-size: 12px;
+}
+.profile {
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+.profile summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.profile p {
+  line-height: 1.5;
+}
+.profile label {
+  display: block;
+  margin-bottom: 8px;
+}
+.profile input {
+  font: inherit;
+  max-width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+.profileActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.profileActions button {
+  font-size: 13px;
+}
+.viewModes {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  margin-bottom: 4px;
+}
+.viewModes button {
+  flex: 1;
+  font-size: 14px;
+  padding: 10px;
+}
+.viewModes [aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+.expanded {
+  overflow: hidden;
+}
+.expanded .viewerBlock {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: var(--paper);
+  padding: max(12px, env(safe-area-inset-top)) 12px
+    max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.expanded #viewport {
+  flex: 1;
+  min-height: 180px;
+  height: auto;
+}
+.expanded .toolbar {
+  flex-shrink: 0;
+}
+.expanded .toolbar button {
+  padding: 10px;
+}
+.expanded #status {
+  margin: 8px 0 0;
+}
+.expanded .viewTop {
+  flex-shrink: 0;
+}
+.expanded .imageLabels {
+  inset: 12px 10px auto;
+}
+.viewerBlock:focus-visible {
+  outline: 3px solid #ba6b48;
+}
+#compare:focus-visible {
+  opacity: 0.35;
+}
+dialog p,
+dialog a {
+  font-size: 16px;
+}
+button {
+  min-height: 44px;
+}
+.profileActions button {
+  min-height: 44px;
+}

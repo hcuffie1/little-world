@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f5f2ea" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Little World · Through new eyes</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><span class="logo">◉</span> little world</a
+      ><button id="aboutBtn" class="textButton">The science</button>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">A NEW PERSPECTIVE</p>
+        <h1>The world is new.<br /><em>See it their way.</em></h1>
+        <p>A little window into your baby's developing vision.</p>
+      </section>
+      <div class="workspace">
+        <section class="viewerBlock">
+          <div class="viewTop">
+            <span
+              ><i></i>
+              <span id="sourceLabel">Explore a sample scene</span></span
+            ><span id="ageBadge">8 weeks</span>
+          </div>
+          <div id="viewport">
+            <canvas
+              id="view"
+              aria-label="Illustrative infant vision comparison"
+            ></canvas>
+            <div class="imageLabels">
+              <span>YOUR VIEW</span
+              ><span id="babyLabel">THEIR VIEW · APPROXIMATION</span>
+            </div>
+            <div id="divider"></div>
+            <input
+              id="compare"
+              aria-label="Comparison position"
+              type="range"
+              min="0"
+              max="100"
+              value="35"
+            /><span id="handle">‹ ›</span>
+            <div class="sceneCaption" id="sceneCaption">
+              A small world of color, shape, and light.
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="viewModes" role="group" aria-label="View mode">
+              <button data-mode="compare" aria-pressed="true">Compare</button
+              ><button data-mode="baby" aria-pressed="false">Baby view</button
+              ><button data-mode="original" aria-pressed="false">
+                Original
+              </button>
+            </div>
+            <button id="immersive" aria-pressed="false">Expand view</button
+            ><button id="camera" class="primary">Open camera</button
+            ><button id="upload">Choose photo</button
+            ><input id="file" type="file" accept="image/*" hidden /><button
+              id="flip"
+              aria-label="Switch camera"
+              hidden
+            >
+              Flip</button
+            ><button id="stop" hidden>Stop</button>
+          </div>
+          <p id="status" role="status">
+            Drag the divider to compare. Camera and photos stay on your device.
+          </p>
+        </section>
+        <aside>
+          <section class="ageCard">
+            <details class="profile">
+              <summary>Use a birth-date profile</summary>
+              <p>
+                Calculate age automatically. Saving is optional and stays in
+                this browser.
+              </p>
+              <form id="profileForm">
+                <label for="birthDate">Birth date</label
+                ><input id="birthDate" type="date" required />
+                <p>Uses the gestational age and corrected-age setting below.</p>
+                <div class="profileActions">
+                  <button type="submit">Use date</button
+                  ><button type="button" id="saveProfile">
+                    Save on this device</button
+                  ><button type="button" id="forgetProfile">
+                    Forget profile
+                  </button>
+                </div>
+              </form>
+              <p id="profileStatus" role="status"></p>
+            </details>
+            <p class="eyebrow">THROUGH THEIR EYES</p>
+            <div class="ageTitle">
+              <h2><span id="ageNumber">8</span> <span>weeks old</span></h2>
+              <span class="pill" id="stage">Finding focus</span>
+            </div>
+            <label class="sr" for="age">Age in weeks</label
+            ><input id="age" type="range" min="0" max="52" value="8" />
+            <div class="ticks">
+              <span>Newborn</span><span>6 months</span><span>1 year</span>
+            </div>
+            <div class="presets">
+              <button data-age="0">Newborn</button
+              ><button data-age="8" class="selected">8 weeks</button
+              ><button data-age="16">16 weeks</button
+              ><button data-age="26">26 weeks</button>
+            </div>
+            <details class="premature">
+              <summary>Born early? Adjust their age</summary>
+              <label class="check"
+                ><input type="checkbox" id="corrected" /> Use corrected
+                age</label
+              >
+              <div class="gestation">
+                <label
+                  >Gestational weeks at birth<input
+                    id="gestWeeks"
+                    type="number"
+                    min="22"
+                    max="42"
+                    value="40" /></label
+                ><label
+                  >Days<input
+                    id="gestDays"
+                    type="number"
+                    min="0"
+                    max="6"
+                    value="0"
+                /></label>
+              </div>
+              <p id="correctionNote"></p>
+            </details>
+          </section>
+          <section class="insight">
+            <p class="eyebrow" id="effectiveLabel">AT ABOUT 8 WEEKS</p>
+            <h3 id="insightTitle">Your face is becoming familiar.</h3>
+            <p id="insightText"></p>
+            <div class="qualities">
+              <div><span>Fine detail</span><b id="detailText"></b></div>
+              <div><span>Color perception</span><b id="colorText"></b></div>
+            </div>
+            <p class="try">
+              <span>TRY A MOMENT TOGETHER</span><br /><span
+                id="activity"
+              ></span>
+            </p>
+          </section>
+        </aside>
+      </div>
+      <p class="footnote">
+        An illustration of development, not a measurement of your child's sight.
+        Every baby develops differently.
+      </p>
+    </main>
+    <dialog id="about">
+      <button id="closeAbout" aria-label="Close science information">
+        Close ✕
+      </button>
+      <p class="eyebrow">BEHIND THE VIEW</p>
+      <h2>A perspective, not a prediction.</h2>
+      <p>
+        This app uses broad developmental milestones to illustrate improving
+        detail, contrast sensitivity, and color perception. The week-by-week
+        filter settings are design choices, not clinically validated
+        measurements or visual-acuity estimates.
+      </p>
+      <p>
+        A phone cannot reproduce a baby's attention, brain processing, eye
+        movements, depth perception, or actual focus distance. Screen size,
+        camera focus, lighting, and viewing distance also affect the result.
+        Newborns do not simply see in black and white, and one year does not
+        mean adult-level vision.
+      </p>
+      <p>
+        For babies born early, corrected age is chronological age minus the time
+        before 40 weeks' gestation. Before the due date, this app holds the
+        illustration at its newborn setting; it does not model preterm vision.
+      </p>
+      <p>
+        This is for parents to explore, not a vision test or a screen activity
+        for babies. Ask your pediatrician about any vision concerns.
+      </p>
+      <h3>What the filter actually does</h3>
+      <p>
+        Model v1 uses smooth, designer-selected curves for blur, saturation, and
+        contrast. It is not fitted to infant vision data. Weekly changes should
+        not be read as measured weekly milestones.
+      </p>
+      <p>
+        <a href="MODEL.md" target="_blank" rel="noopener"
+          >Read the formulas, assumptions, and evidence</a
+        >
+      </p>
+      <h3>Read the evidence</h3>
+      <a
+        href="https://www.aao.org/eye-health/tips-prevention/baby-vision-development-first-year"
+        target="_blank"
+        rel="noopener"
+        >American Academy of Ophthalmology: first-year vision</a
+      ><a
+        href="https://www.healthychildren.org/English/ages-stages/baby/Pages/Babys-Vision-Development.aspx"
+        target="_blank"
+        rel="noopener"
+        >American Academy of Pediatrics: infant vision</a
+      ><a
+        href="https://www.healthychildren.org/English/ages-stages/baby/preemie/Pages/Corrected-Age-For-Preemies.aspx"
+        target="_blank"
+        rel="noopener"
+        >AAP: corrected age for preemies</a
+      >
+      <p>
+        Camera frames and chosen photos are processed locally. This app does not
+        upload or save them. Stop the camera to release access.
+      </p>
+    </dialog>
+    <video id="video" autoplay muted playsinline hidden></video>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
