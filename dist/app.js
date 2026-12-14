@@ -1,3 +1,4 @@
+import { createMediaSession, stopTracks, inspectImage, validateDimensions, MAX_FILE_BYTES } from "./media.js";
 import {
   ageInDays,
   localDate,
@@ -23,9 +24,10 @@ let source = "sample",
   busy = false,
   raf = 0;
 const video = $("video");
+const mediaSession = createMediaSession();
 const filteredWrap = document.createElement("div");
-filteredWrap.style.cssText = "position:absolute;inset:0;pointer-events:none";
-soft.style.cssText = "width:100%;height:100%;display:block";
+filteredWrap.className = "filteredWrap";
+soft.className = "filteredCanvas";
 soft.setAttribute("aria-hidden", "true");
 filteredWrap.appendChild(soft);
 canvas.after(filteredWrap);
@@ -202,8 +204,8 @@ function sample(c, w, h) {
   c.restore();
 }
 function cover(img, c, w, h) {
-  const iw = img.videoWidth || img.naturalWidth,
-    ih = img.videoHeight || img.naturalHeight;
+  const iw = img.videoWidth || img.naturalWidth || img.width,
+    ih = img.videoHeight || img.naturalHeight || img.height;
   if (!iw || !ih) return;
   const scale = Math.max(w / iw, h / ih);
   c.save();
@@ -222,8 +224,9 @@ function cover(img, c, w, h) {
 }
 function draw() {
   const rect = $("viewport").getBoundingClientRect(),
-    w = Math.round(rect.width),
-    h = Math.round(rect.height);
+    scale = Math.min(1, 1920 / Math.max(rect.width, rect.height)),
+    w = Math.round(rect.width * scale),
+    h = Math.round(rect.height * scale);
   if (!w || !h) return;
   if (canvas.width !== w || canvas.height !== h) {
     [canvas, base, soft].forEach((c) => {
@@ -247,94 +250,145 @@ function loop() {
   raf = requestAnimationFrame(loop);
 }
 function release() {
+  const ticket = mediaSession.cancel();
   cancelAnimationFrame(raf);
-  if (stream) stream.getTracks().forEach((t) => t.stop());
+  stopTracks(stream);
   stream = null;
   video.srcObject = null;
+  busy = false;
+  $("camera").disabled = $("flip").disabled = false;
+  return ticket;
 }
 function cameraUI(on) {
-  $("flip").hidden = $("stop").hidden = !on;
-  $("camera").textContent = on ? "Camera on" : "Open camera";
+  $("flip").hidden = !on;
+  $("stop").hidden = !on && !busy;
+  $("clearPhoto").hidden = !photo && !busy;
+  $("camera").textContent = on ? "Camera on" : busy ? "Opening camera…" : "Open camera";
   $("sceneCaption").hidden = source !== "sample";
-  $("sourceLabel").textContent =
-    source === "camera"
-      ? "Live camera · on device"
-      : source === "photo"
-        ? "Your photo · on device"
-        : "Explore a sample scene";
+  $("sourceLabel").textContent = source === "camera" ? "Live camera · on device" :
+    source === "photo" ? "Your photo · on device" : "Explore a sample scene";
 }
-async function startCamera() {
-  if (busy) return;
-  busy = true;
-  $("camera").disabled = $("flip").disabled = true;
-  release();
-  try {
-    if (!navigator.mediaDevices?.getUserMedia) throw new Error("Unsupported");
-    stream = await navigator.mediaDevices.getUserMedia({
-      audio: false,
-      video: {
-        facingMode: { ideal: facing },
-        width: { ideal: 1280 },
-        height: { ideal: 720 },
-      },
-    });
-    video.srcObject = stream;
-    await video.play();
-    source = "camera";
-    cameraUI(true);
-    $("status").textContent =
-      "Live view. Drag to compare. Stop releases camera access.";
-    loop();
-  } catch (e) {
-    release();
-    source = photo ? "photo" : "sample";
-    cameraUI(false);
-    draw();
-    $("status").textContent =
-      e.name === "NotAllowedError"
-        ? "Camera access was not granted. Allow it in your browser settings, or choose a photo."
-        : "Camera unavailable here. Open this page in Safari or Chrome, or choose a photo.";
-  } finally {
-    busy = false;
-    $("camera").disabled = $("flip").disabled = false;
-  }
-}
-$("camera").onclick = () => {
-  if (!stream) startCamera();
-};
-$("flip").onclick = () => {
-  facing = facing === "environment" ? "user" : "environment";
-  startCamera();
-};
-$("stop").onclick = () => {
+function stopCamera() {
   release();
   source = photo ? "photo" : "sample";
   cameraUI(false);
   draw();
-  $("status").textContent = "Camera stopped. Drag the divider to compare.";
+}
+async function startCamera() {
+  if (busy || document.hidden) return;
+  const ticket = release();
+  busy = true;
+  $("camera").disabled = $("flip").disabled = true;
+  cameraUI(false);
+  $("status").textContent = "Waiting for camera permission. Stop cancels this request.";
+  let acquired = null;
+  try {
+    if (!window.isSecureContext || window.self !== window.top || !navigator.mediaDevices?.getUserMedia)
+      throw new Error("Unsupported");
+    acquired = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } },
+    });
+    if (!mediaSession.current(ticket) || document.hidden) { stopTracks(acquired); return; }
+    stream = acquired;
+    video.srcObject = acquired;
+    await video.play();
+    if (!mediaSession.current(ticket) || document.hidden) { stopTracks(acquired); return; }
+    source = "camera";
+    busy = false;
+    cameraUI(true);
+    $("status").textContent = "Live view. Drag to compare. Stop releases camera access.";
+    for (const track of acquired.getTracks()) track.addEventListener("ended", () => {
+      if (mediaSession.current(ticket)) {
+        stopCamera();
+        $("status").textContent = "Camera ended. Open camera to try again.";
+      }
+    }, { once: true });
+    loop();
+  } catch (e) {
+    stopTracks(acquired);
+    if (!mediaSession.current(ticket)) return;
+    stopCamera();
+    $("status").textContent = e.name === "NotAllowedError"
+      ? "Camera access was not granted. Allow it in your browser settings, or choose a photo."
+      : "Camera unavailable. Open the HTTPS page directly in Safari or Chrome, or choose a photo.";
+  } finally {
+    if (mediaSession.current(ticket)) {
+      busy = false;
+      $("camera").disabled = $("flip").disabled = false;
+    }
+  }
+}
+$("camera").onclick = () => { if (!stream) startCamera(); };
+$("flip").onclick = () => { facing = facing === "environment" ? "user" : "environment"; startCamera(); };
+$("stop").onclick = () => {
+  stopCamera();
+  $("status").textContent = "Camera stopped. Pending requests cancelled.";
 };
-$("upload").onclick = () => $("file").click();
-$("file").onchange = () => {
-  const file = $("file").files[0];
-  if (!file) return;
-  const url = URL.createObjectURL(file),
-    img = new Image();
-  img.onload = () => {
-    release();
-    photo = img;
-    source = "photo";
-    cameraUI(false);
-    draw();
-    URL.revokeObjectURL(url);
-    $("status").textContent =
-      "Photo stays on this device. Drag to compare or change the age.";
-  };
-  img.onerror = () => {
-    URL.revokeObjectURL(url);
-    $("status").textContent = "Could not open that image. Try a JPEG or PNG.";
-  };
-  img.src = url;
+function clearPhoto() {
+  stopCamera();
+  if (photo) { photo.width = 0; photo.height = 0; }
+  photo = null;
+  source = "sample";
   $("file").value = "";
+  cameraUI(false);
+  draw();
+}
+$("clearPhoto").onclick = () => {
+  clearPhoto();
+  $("status").textContent = "Photo cleared. Showing the sample scene.";
+};
+$("upload").onclick = () => { stopCamera(); $("file").click(); };
+$("file").onchange = async () => {
+  const file = $("file").files[0];
+  $("file").value = "";
+  if (!file) return;
+  const ticket = release();
+  source = photo ? "photo" : "sample";
+  cameraUI(false);
+  draw();
+  $("clearPhoto").hidden = false;
+  $("status").textContent = "Opening photo locally…";
+  try {
+    if (file.size > MAX_FILE_BYTES) throw new Error("Choose a JPEG or PNG up to 12 MB.");
+    const bytes = await file.arrayBuffer();
+    if (!mediaSession.current(ticket) || document.hidden) return;
+    const metadata = inspectImage(bytes);
+    const url = URL.createObjectURL(new Blob([bytes], { type: metadata.type }));
+    const img = new Image();
+    let timer;
+    const cleanup = () => {
+      clearTimeout(timer);
+      img.onload = img.onerror = null;
+      img.src = "";
+      URL.revokeObjectURL(url);
+    };
+    const unregister = mediaSession.cleanup(cleanup);
+    const finish = () => { cleanup(); unregister(); };
+    img.onload = () => {
+      try {
+        if (!mediaSession.current(ticket) || document.hidden) return;
+        validateDimensions(img.naturalWidth, img.naturalHeight);
+        const scale = Math.min(1, 1920 / Math.max(img.naturalWidth, img.naturalHeight));
+        const resized = document.createElement("canvas");
+        resized.width = Math.max(1, Math.round(img.naturalWidth * scale));
+        resized.height = Math.max(1, Math.round(img.naturalHeight * scale));
+        resized.getContext("2d").drawImage(img, 0, 0, resized.width, resized.height);
+        if (photo) { photo.width = 0; photo.height = 0; }
+        photo = resized;
+        source = "photo";
+        cameraUI(false);
+        draw();
+        $("status").textContent = "Photo stays in memory on this device. Clear photo removes it from the viewer.";
+      } catch (e) { $("status").textContent = e.message; }
+      finally { finish(); }
+    };
+    img.onerror = () => { finish(); $("status").textContent = "Could not decode that photo. Try another JPEG or PNG."; };
+    timer = setTimeout(() => { finish(); $("status").textContent = "Photo took too long to open. Try a smaller JPEG or PNG."; }, 15000);
+    img.src = url;
+  } catch (e) {
+    if (mediaSession.current(ticket)) $("status").textContent = e.message;
+  }
 };
 ["corrected", "gestWeeks", "gestDays"].forEach((id) =>
   $(id).addEventListener("input", update),
@@ -356,9 +410,9 @@ $("aboutBtn").onclick = () => $("about").showModal();
 $("closeAbout").onclick = () => $("about").close();
 window.addEventListener("resize", draw);
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden && stream) $("stop").click();
+  if (document.hidden) stopCamera();
 });
-window.addEventListener("pagehide", release);
+window.addEventListener("pagehide", clearPhoto);
 
 // A profile contains dates and settings only. No images or names are retained.
 function manualMode() {
