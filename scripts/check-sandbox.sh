@@ -5,8 +5,14 @@ set -euo pipefail
 # 1 MiB per output file, 30 CPU seconds and 90 seconds wall time.
 repo_dir="$PWD"
 node_dir="$(dirname "$(command -v node)")"
+input_dir="$(mktemp -d)"
+cp -r "$repo_dir/dist" "$repo_dir/test" "$repo_dir/package.json" "$input_dir/"
+chmod -R a+rX "$input_dir"
+chmod 755 "$input_dir"
+repo_dir="$input_dir"
 scratch_dir="$(mktemp -d)"
-trap 'sudo umount "$scratch_dir"; rmdir "$scratch_dir"' EXIT
+chmod 755 "$scratch_dir"
+trap 'sudo umount "$scratch_dir"; rmdir "$scratch_dir"; rm -rf "$input_dir"' EXIT
 sudo mount -t tmpfs -o size=32m,mode=1777,nosuid,nodev tmpfs "$scratch_dir"
 sudo timeout --kill-after=5s 90s prlimit --as=17179869184 --cpu=30 --nproc=64 --fsize=1048576 -- \
   bwrap --unshare-all --die-with-parent --new-session \
