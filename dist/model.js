@@ -53,22 +53,23 @@ export function filterSettings(ageWeeks, viewportWidth = 600) {
     contrast: 0.65 + 0.31 * Math.min(1, age / 30),
   };
 }
+export function normalizeProfile(p) {
+  if (!p || typeof p.birthDate !== "string" || typeof p.corrected !== "boolean" ||
+      typeof p.weeks !== "number" || typeof p.days !== "number") throw new Error("Invalid profile");
+  ageInDays(p.birthDate);
+  correctedDays(0, p.weeks, p.days);
+  return { birthDate: p.birthDate, weeks: p.weeks, days: p.days, corrected: p.corrected };
+}
 export function readProfile(storage) {
   try {
-    const p = JSON.parse(storage.getItem("little-world.profile.v1"));
-    if (!p || typeof p.corrected !== "boolean") return null;
-    ageInDays(p.birthDate);
-    correctedDays(0, p.weeks, p.days);
-    return p;
-  } catch {
-    return null;
-  }
+    const raw = storage.getItem("little-world.profile.v1");
+    if (typeof raw !== "string" || raw.length > 512) return null;
+    return normalizeProfile(JSON.parse(raw));
+  } catch { return null; }
 }
 export function saveProfile(storage, profile) {
   try {
-    storage.setItem("little-world.profile.v1", JSON.stringify(profile));
+    storage.setItem("little-world.profile.v1", JSON.stringify(normalizeProfile(profile)));
     return true;
-  } catch {
-    return false;
-  }
+  } catch { return false; }
 }

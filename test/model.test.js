@@ -95,3 +95,15 @@ test("valid local profile round trip", () => {
 });
 test("today uses local calendar fields", () =>
   assert.equal(localDate(new Date(2026, 0, 2, 0, 1)), "2026-01-02"));
+test('profile storage uses strict types and strips unexpected data', () => {
+  const p = { birthDate: '2025-01-01', weeks: 35, days: 4, corrected: true };
+  let raw;
+  const storage = { setItem: (k,v) => raw=v, getItem: () => raw };
+  assert.equal(saveProfile(storage, {...p, photo: 'private', name: 'private'}), true);
+  assert.deepEqual(JSON.parse(raw), p);
+  for (const bad of [{...p,days:null},{...p,weeks:'35'},{...p,corrected:'true'}]) {
+    raw=JSON.stringify(bad);assert.equal(readProfile(storage),null);
+    assert.equal(saveProfile(storage,bad),false);
+  }
+  raw=' '.repeat(513);assert.equal(readProfile(storage),null);
+});

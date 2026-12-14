@@ -9,7 +9,7 @@ As a new dad, I wanted to combine my interest in encouraging new parental perspe
 ## Features
 
 - Live camera with front/back switching and explicit stop controls.
-- Photo input and a built-in sample scene; images remain in browser memory.
+- Bounded JPEG/PNG photo input, Clear photo, and a built-in sample scene; images remain in browser memory.
 - Age exploration from birth to 52 weeks, with corrected-age support.
 - Optional birth-date profile stored only in local browser storage, with a forget control.
 - Draggable original/simulation comparison, baby-only and original-only modes.
@@ -47,14 +47,18 @@ dist/                 Deployable static site, served without a build
   style.css           Responsive presentation and expanded mode
   app.js              Camera, rendering, and interface integration
   model.js            Pure age arithmetic, filter curves, profile helpers
+  media.js            Media cancellation and pre-decode size checks
+  _headers            Additional policy for compatible static hosts
   MODEL.md            Scientific boundaries and exact formulas
-test/model.test.js    Regression tests
+test/                Model, media lifecycle, profile and policy regression tests
 .github/workflows/    Checks and manually triggered Pages publication
 ```
 
 ## Privacy
 
 The application does not upload, record, or persist images. Camera tracks stop when the page is hidden, left, or explicitly stopped. A profile is saved only when requested, using `little-world.profile.v1` in localStorage. It contains birth date, gestational age, and correction preference, with no name. Browser storage can be unavailable or cleared, and profiles do not sync between devices. Hosting providers may retain ordinary request logs. External science links open the source sites only when selected.
+
+See [SECURITY.md](SECURITY.md) for controls, hosting requirements, supported photo formats and review limits. JPEG/PNG imports are limited to 12 MiB and 16 megapixels. Profile storage is shared with other pages on the same origin; prefer a dedicated app origin.
 
 ## Validation
 
@@ -66,7 +70,7 @@ See [QA.md](QA.md) for manual checks and remaining device-verification limits.
 
 Source repository: https://github.com/hcuffie1/little-world
 
-For a public demo: in the repository's **Settings → Pages**, choose **GitHub Actions** as the source. Then run **Deploy GitHub Pages** from the Actions tab. The workflow runs tests before deploying only `dist/`. No Pages deployment runs automatically on push. Use the URL returned by the successful deployment.
+For a public demo: in the repository's **Settings → Pages**, choose **GitHub Actions** as the source. Then run **Deploy GitHub Pages** from the Actions tab. The main-only workflow runs isolated tests before deploying only `dist/` from a separate job. GitHub Pages ignores `dist/_headers`; for stronger response-header controls, use a dedicated origin on a host supporting that file, such as Cloudflare Pages. Verify delivered headers before public launch. No Pages deployment runs automatically on push. Use the URL returned by the successful deployment.
 
 A prior ChatGPT-hosted prototype is private; it is not used as the public portfolio demo.
 
