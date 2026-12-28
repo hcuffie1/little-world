@@ -66,11 +66,13 @@ See [SECURITY.md](SECURITY.md) for controls, hosting requirements, supported pho
 
 See [QA.md](QA.md) for manual checks and remaining device-verification limits.
 
-## Repository and optional public demo
+## Live demo and source
 
-Source repository: https://github.com/hcuffie1/little-world
+- [Try Little World](https://hcuffie1.github.io/little-world/)
+- [Portfolio project](https://hcuffie1.github.io/#little-world-project)
+- [Source repository](https://github.com/hcuffie1/little-world)
 
-For a public demo: in the repository's **Settings → Pages**, choose **GitHub Actions** as the source. Then run **Deploy GitHub Pages** from the Actions tab. The main-only workflow runs isolated tests before deploying only `dist/` from a separate job. GitHub Pages ignores `dist/_headers`; for stronger response-header controls, use a dedicated origin on a host supporting that file, such as Cloudflare Pages. Verify delivered headers before public launch. No Pages deployment runs automatically on push. Use the URL returned by the successful deployment.
+The public demo is deployed with GitHub Pages using **GitHub Actions** as the source. To publish an update, run **Deploy GitHub Pages** from the Actions tab. The main-only workflow runs isolated tests before deploying only `dist/` from a separate job. GitHub Pages ignores `dist/_headers`; for stronger response-header controls, use a dedicated origin on a host supporting that file, such as Cloudflare Pages. Verify delivered headers when changing hosts. No Pages deployment runs automatically on push. Check the deployment result before sharing an update.
 
 A prior ChatGPT-hosted prototype is private; it is not used as the public portfolio demo.
 
