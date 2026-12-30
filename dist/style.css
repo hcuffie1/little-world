@@ -670,3 +670,5 @@ button:disabled { opacity:.55; cursor:wait; }
  .expanded #viewport { height:auto; min-height:180px; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; } }
+
+.expanded .previewNote { display:none; }
