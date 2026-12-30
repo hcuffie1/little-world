@@ -576,3 +576,97 @@ button {
 
 .filteredWrap { position: absolute; inset: 0; pointer-events: none; }
 .filteredCanvas { width: 100%; height: 100%; display: block; }
+
+/* Viewfinder-first design preview. No external fonts or assets. */
+:root { --ink:#173e30; --muted:#536458; --paper:#faf7ef; --line:#bfc9b7; --green:#235335; }
+header { max-width:960px; padding:18px 28px; border-bottom:0; gap:12px; }
+.brand { display:flex; align-items:center; gap:9px; font-family:Georgia,serif; font-size:28px; font-weight:700; letter-spacing:-1.2px; white-space:nowrap; }
+.logo { display:inline-block; width:29px; height:29px; border:4px solid var(--ink); border-radius:50%; margin:0; flex:none; }
+.textButton { font-size:14px; padding:10px; }
+main { max-width:960px; padding:0 28px 32px; }
+.previewNote { display:flex; gap:8px; align-items:center; font-size:12px; color:var(--muted); margin:0 0 20px; }
+.previewNote a { color:var(--ink); text-underline-offset:3px; }
+.previewNote span { opacity:.6; }
+.intro { text-align:left; margin:0 0 24px; }
+.intro .eyebrow { font-size:10px; letter-spacing:1.5px; margin-bottom:12px; }
+h1 { font:500 clamp(36px,5.8vw,58px)/1.05 Georgia,serif; letter-spacing:-2px; }
+h1 em { color:#566e4f; }
+.intro > p:last-child { font-size:17px; margin-top:10px; color:var(--muted); line-height:1.45; }
+.workspace { display:block; }
+.viewTop { gap:12px; margin-bottom:10px; font-size:12px; }
+#ageBadge { font-weight:600; flex-shrink:0; background:#e6ebdb; }
+#viewport { height:clamp(320px,48vw,480px); border-radius:22px; }
+.imageLabels { inset:16px 16px auto; gap:10px; }
+.imageLabels span { background:#173e30e8; color:#fffdf4; font-size:12px; letter-spacing:0; padding:8px 11px; border-radius:9px; }
+#handle { width:44px; height:44px; font-weight:700; }
+.sceneCaption { background:#173e30c9; padding:7px 12px; bottom:12px; left:50%; transform:translateX(-50%); width:max-content; max-width:90%; border-radius:8px; text-shadow:none; font-size:12px; }
+.toolbar { display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+.captureActions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.captureActions button { font-size:16px; font-weight:650; border-radius:18px; min-height:52px; border-color:var(--green); }
+.viewModes { background:#efeee3; padding:4px; border:1px solid var(--line); border-radius:28px; gap:3px; margin:0; }
+.viewModes button { border:0; padding:8px 10px; min-height:44px; font-size:14px; }
+.utilityActions { display:flex; flex-wrap:wrap; gap:8px; }
+.utilityActions button { padding:6px 14px; min-height:44px; font-size:13px; }
+#status { margin:8px 0 20px; font-size:13px; line-height:1.5; }
+aside { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:24px; align-items:start; }
+.ageCard { padding:24px 0 0; border:0; border-top:1px solid var(--line); border-radius:0; }
+.ageCard > .eyebrow { font-size:10px; margin-bottom:10px; }
+.ageTitle { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.ageTitle h2 { font:500 38px/1.15 Georgia,serif; margin:0 0 8px; }
+.ageTitle h2 span + span { font:500 17px system-ui,sans-serif; }
+.pill { margin-bottom:8px; font-size:12px; }
+#age { height:34px; margin:0; }
+.ticks { font-size:12px; }
+.presets { margin-top:16px; gap:6px; }
+.presets button { min-height:44px; font-size:12px; padding:8px 12px; }
+.profile { margin:18px 0 0; border:1px solid var(--line); padding:0 14px; border-radius:14px; font-size:14px; }
+summary { min-height:44px; padding:12px 0; line-height:1.5; }
+.profile[open] { padding-bottom:14px; }
+.premature { margin-top:8px; padding-top:0; font-size:14px; border-top:0; }
+.gestation { min-width:0; }
+.gestation label { min-width:0; flex:1; }
+.gestation input { font:inherit; min-height:44px; }
+.insight { background:#e7ecd8; border:1px solid #d8dfc9; border-radius:20px; padding:24px; margin-top:24px; }
+.insight .eyebrow { color:#465d3d; font-size:11px; }
+.insight h3 { font:500 28px/1.15 Georgia,serif; }
+.insight > p:not(.eyebrow) { color:#344c3b; font-size:14px; }
+.qualities { border-color:#b7c6a6; gap:24px; }
+.qualities span { color:#44593c; }
+.qualities b { font-size:14px; }
+.try { margin-bottom:0; }
+.try > span:first-child { font-size:10px; }
+.footnote { max-width:620px; margin:28px auto 0; font-size:12px; line-height:1.6; }
+a:focus-visible { outline:3px solid #a45231; outline-offset:4px; }
+button:disabled { opacity:.55; cursor:wait; }
+.expanded .toolbar { gap:6px; }
+.expanded .captureActions button { min-height:44px; }
+.expanded .viewerBlock { max-width:none; }
+@media (min-width:760px) {
+ .toolbar { display:grid; grid-template-columns:1fr 1fr; align-items:start; }
+ .utilityActions { grid-column:1/-1; }
+ .viewModes { min-height:52px; }
+}
+@media (max-width:600px) {
+ header { padding:14px 18px; }
+ .brand { font-size:25px; }
+ .logo { width:26px; height:26px; }
+ .textButton { font-size:13px; padding:8px 0 8px 8px; }
+ main { padding:0 18px 28px; }
+ .previewNote { margin-bottom:16px; font-size:11px; }
+ .intro { margin-bottom:18px; }
+ .intro .eyebrow { display:none; }
+ h1 { font-size:clamp(34px,9vw,48px); letter-spacing:-1.5px; }
+ .intro > p:last-child { font-size:15px; margin-top:8px; }
+ #viewport { height:clamp(290px,82vw,420px); border-radius:18px; }
+ .imageLabels { inset:12px 10px auto; }
+ .imageLabels span { font-size:11px; padding:7px 9px; }
+ .viewTop { font-size:11px; gap:6px; }
+ #ageBadge { padding:5px 8px; }
+ .captureActions button { font-size:15px; padding:10px; }
+ aside { display:block; }
+ .ageCard { padding-top:18px; }
+ .insight { margin-top:18px; padding:20px; }
+ .sceneCaption { font-size:11px; }
+ .expanded #viewport { height:auto; min-height:180px; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; } }
