@@ -15,14 +15,15 @@
   </head>
   <body>
     <header>
-      <a class="brand" href="./"><span class="logo">◉</span> little world</a
-      ><button id="aboutBtn" class="textButton">The science</button>
+      <a class="brand" href="./"><span class="logo" aria-hidden="true"></span> little world</a
+      ><button id="aboutBtn" class="textButton">How it works</button>
     </header>
     <main>
+      <p class="previewNote">Design preview <span>•</span> <a href="https://hcuffie1.github.io/little-world/">Open current app</a></p>
       <section class="intro">
-        <p class="eyebrow">A NEW PERSPECTIVE</p>
-        <h1>The world is new.<br /><em>See it their way.</em></h1>
-        <p>A little window into your baby's developing vision.</p>
+        <p class="eyebrow">A LITTLE WORLD, THROUGH NEW EYES</p>
+        <h1>See it <em>their way.</em></h1>
+        <p>A small window into developing vision.</p>
       </section>
       <div class="workspace">
         <section class="viewerBlock">
@@ -38,8 +39,8 @@
               aria-label="Illustrative infant vision comparison"
             ></canvas>
             <div class="imageLabels">
-              <span>YOUR VIEW</span
-              ><span id="babyLabel">THEIR VIEW · APPROXIMATION</span>
+              <span>Your view</span
+              ><span id="babyLabel">Baby view · illustration</span>
             </div>
             <div id="divider"></div>
             <input
@@ -55,23 +56,22 @@
             </div>
           </div>
           <div class="toolbar">
-            <div class="viewModes" role="group" aria-label="View mode">
-              <button data-mode="compare" aria-pressed="true">Compare</button
-              ><button data-mode="baby" aria-pressed="false">Baby view</button
-              ><button data-mode="original" aria-pressed="false">
-                Original
-              </button>
+            <div class="captureActions">
+              <button id="camera" class="primary">Use camera</button>
+              <button id="upload">Choose photo</button>
+              <input id="file" type="file" accept="image/jpeg,image/png" hidden />
             </div>
-            <button id="immersive" aria-pressed="false">Expand view</button
-            ><button id="camera" class="primary">Open camera</button
-            ><button id="upload">Choose photo</button
-            ><input id="file" type="file" accept="image/jpeg,image/png" hidden /><button
-              id="flip"
-              aria-label="Switch camera"
-              hidden
-            >
-              Flip</button
-            ><button id="stop" hidden>Stop</button><button id="clearPhoto" hidden>Clear photo</button>
+            <div class="viewModes" role="group" aria-label="View mode">
+              <button data-mode="compare" aria-pressed="true">Compare</button>
+              <button data-mode="baby" aria-pressed="false">Baby view</button>
+              <button data-mode="original" aria-pressed="false">Original</button>
+            </div>
+            <div class="utilityActions">
+              <button id="immersive" aria-pressed="false">Expand view</button>
+              <button id="flip" aria-label="Switch camera" hidden>Flip</button>
+              <button id="stop" hidden>Stop</button>
+              <button id="clearPhoto" hidden>Clear photo</button>
+            </div>
           </div>
           <p id="status" role="status">
             Drag the divider to compare. Camera and photos stay on your device.
@@ -79,8 +79,24 @@
         </section>
         <aside>
           <section class="ageCard">
+            <p class="eyebrow">EXPLORE AN AGE</p>
+            <div class="ageTitle">
+              <h2><span id="ageNumber">8</span> <span>weeks old</span></h2>
+              <span class="pill" id="stage">Finding focus</span>
+            </div>
+            <label class="sr" for="age">Age in weeks</label
+            ><input id="age" type="range" min="0" max="52" value="8" />
+            <div class="ticks">
+              <span>Newborn</span><span>6 months</span><span>1 year</span>
+            </div>
+            <div class="presets">
+              <button data-age="0">Newborn</button
+              ><button data-age="8" class="selected">8 weeks</button
+              ><button data-age="16">16 weeks</button
+              ><button data-age="26">26 weeks</button>
+            </div>
             <details class="profile">
-              <summary>Use a birth-date profile</summary>
+              <summary>Calculate from birth date</summary>
               <p>
                 Calculate age automatically. Saving is optional and stays in
                 this browser. Avoid saving on a shared device.
@@ -100,22 +116,6 @@
               </form>
               <p id="profileStatus" role="status"></p>
             </details>
-            <p class="eyebrow">THROUGH THEIR EYES</p>
-            <div class="ageTitle">
-              <h2><span id="ageNumber">8</span> <span>weeks old</span></h2>
-              <span class="pill" id="stage">Finding focus</span>
-            </div>
-            <label class="sr" for="age">Age in weeks</label
-            ><input id="age" type="range" min="0" max="52" value="8" />
-            <div class="ticks">
-              <span>Newborn</span><span>6 months</span><span>1 year</span>
-            </div>
-            <div class="presets">
-              <button data-age="0">Newborn</button
-              ><button data-age="8" class="selected">8 weeks</button
-              ><button data-age="16">16 weeks</button
-              ><button data-age="26">26 weeks</button>
-            </div>
             <details class="premature">
               <summary>Born early? Adjust their age</summary>
               <label class="check"
